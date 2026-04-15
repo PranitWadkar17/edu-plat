@@ -1,0 +1,555 @@
+{
+  "courses": [
+    {
+      "title": "Machine Learning Mastery",
+      "description": "Learn how computers learn from data without being explicitly programmed. From linear regression to advanced algorithms.",
+      "level": "Beginner",
+      "duration": "10 Hours",
+      "modules": [
+        {
+          "title": "What is Machine Learning?",
+          "content": "Machine Learning (ML) is like teaching a child to recognize fruits. Instead of giving them a list of rules (like 'apples are red'), you show them many pictures of apples until they figure it out themselves. In the digital world, we show computers 'data' instead of pictures.",
+          "concepts": [
+            "Data as the teacher",
+            "Patterns vs Rules",
+            "The Learning Process"
+          ],
+          "example": "Netflix suggesting movies you might like based on what you've watched before.",
+          "quiz": [
+            {
+              "question": "In Machine Learning, what acts as the 'teacher' for the computer?",
+              "answer": "Data"
+            },
+            {
+              "question": "True or False: ML relies on fixed rules written by humans.",
+              "answer": "False"
+            }
+          ]
+        },
+        {
+          "title": "Supervised vs Unsupervised Learning",
+          "content": "Supervised learning is like having a teacher check your homework. You have the answers (labels) to learn from. Unsupervised learning is like exploring a new city without a map; you find groups and patterns on your own.",
+          "concepts": [
+            "Labeled Data",
+            "Clustering",
+            "Regression vs Classification"
+          ],
+          "example": "Spam detection (Supervised) vs Grouping customers by shopping habits (Unsupervised).",
+          "quiz": [
+            {
+              "question": "Which type of learning uses 'labeled' data?",
+              "answer": "Supervised Learning"
+            },
+            {
+              "question": "Grouping similar items together without labels is called...?",
+              "answer": "Clustering"
+            }
+          ]
+        },
+        {
+          "title": "Linear Regression: Predicting Numbers",
+          "content": "Linear Regression is the simplest way to predict a number. Imagine drawing a straight line through a bunch of dots on a graph to see where the next dot might land. It's like predicting the price of a house based on its size.",
+          "concepts": [
+            "Line of Best Fit",
+            "Variables (X and Y)",
+            "Prediction Errors"
+          ],
+          "example": "Predicting how much a car will cost based on its age.",
+          "quiz": [
+            {
+              "question": "Linear Regression is used to predict what kind of values?",
+              "answer": "Numerical values"
+            },
+            {
+              "question": "What is the 'Line of Best Fit'?",
+              "answer": "A line that passes as close as possible to all data points."
+            }
+          ]
+        },
+        {
+          "title": "Classification: Categorizing Data",
+          "content": "Classification is about putting things into buckets. Is this email spam or not? Is this image a cat or a dog? We use algorithms to draw boundaries between different categories.",
+          "concepts": [
+            "Decision Boundaries",
+            "Binary vs Multi-class",
+            "Accuracy"
+          ],
+          "example": "A bank deciding if a credit card transaction is fraudulent.",
+          "quiz": [
+            {
+              "question": "What is 'Binary Classification'?",
+              "answer": "Sorting data into exactly two categories."
+            },
+            {
+              "question": "True or False: Predicting a house price is a classification task.",
+              "answer": "False"
+            }
+          ]
+        },
+        {
+          "title": "Decision Trees",
+          "content": "A Decision Tree is like a game of '20 Questions'. It asks a series of Yes/No questions to reach a conclusion. For example: 'Is it raining?' -> Yes -> 'Do I have an umbrella?' -> No -> 'Stay inside'.",
+          "concepts": [
+            "Nodes and Leaves",
+            "Splitting Criteria",
+            "Intuitive Logic"
+          ],
+          "example": "A medical app asking symptoms to suggest a possible illness.",
+          "quiz": [
+            {
+              "question": "What do we call the final 'answers' at the bottom of a decision tree?",
+              "answer": "Leaves"
+            },
+            {
+              "question": "Why are decision trees popular?",
+              "answer": "They are easy for humans to understand and visualize."
+            }
+          ]
+        }
+      ],
+      "continue_learning": "Deep Learning Fundamentals",
+      "progress": "20%"
+    },
+    {
+      "title": "Deep Learning Decoded",
+      "content": "Explore the power of Neural Networks and how they mimic the human brain to solve complex problems like image recognition and voice assistants.",
+      "description": "Explore the power of Neural Networks and how they mimic the human brain to solve complex problems.",
+      "level": "Intermediate",
+      "duration": "15 Hours",
+      "modules": [
+        {
+          "title": "Neural Networks Basics",
+          "content": "Neural Networks are inspired by the human brain. They consist of layers of 'neurons' that pass information to each other. Each connection has a 'weight' that determines how important that piece of information is.",
+          "concepts": [
+            "Input, Hidden, and Output Layers",
+            "Weights and Biases",
+            "Activation Functions"
+          ],
+          "example": "Recognizing handwritten digits on an envelope.",
+          "quiz": [
+            {
+              "question": "What are the three main types of layers in a neural network?",
+              "answer": "Input, Hidden, and Output layers"
+            },
+            {
+              "question": "What do 'weights' represent in a connection?",
+              "answer": "The importance or strength of the signal."
+            }
+          ]
+        },
+        {
+          "title": "How Machines Learn: Backpropagation",
+          "content": "Backpropagation is how a neural network learns from its mistakes. It's like a student getting a graded test back and realizing they need to study more on specific topics to get a better score next time.",
+          "concepts": [
+            "Loss Function",
+            "Gradient Descent",
+            "Error Correction"
+          ],
+          "example": "A self-driving car learning to stay in its lane after drifting slightly.",
+          "quiz": [
+            {
+              "question": "What does a 'Loss Function' measure?",
+              "answer": "How far the prediction is from the actual answer."
+            },
+            {
+              "question": "What is the goal of Gradient Descent?",
+              "answer": "To minimize the error (loss) of the model."
+            }
+          ]
+        },
+        {
+          "title": "Convolutional Neural Networks (CNNs)",
+          "content": "CNNs are the 'eyes' of AI. They are specialized for processing images by looking for small patterns like edges, then shapes, and finally full objects.",
+          "concepts": [
+            "Filters/Kernels",
+            "Feature Extraction",
+            "Pooling"
+          ],
+          "example": "Face ID unlocking your smartphone.",
+          "quiz": [
+            {
+              "question": "What are CNNs primarily used for?",
+              "answer": "Image and video processing"
+            },
+            {
+              "question": "What is the purpose of a 'Filter' in a CNN?",
+              "answer": "To detect specific features like edges or textures."
+            }
+          ]
+        },
+        {
+          "title": "Recurrent Neural Networks (RNNs)",
+          "content": "RNNs have a 'memory'. They are great for data that comes in a sequence, like sentences or stock prices, where the previous piece of information matters for the next one.",
+          "concepts": [
+            "Sequential Data",
+            "Hidden State",
+            "Vanishing Gradient Problem"
+          ],
+          "example": "Siri or Alexa understanding the context of your conversation.",
+          "quiz": [
+            {
+              "question": "Why are RNNs good for text data?",
+              "answer": "Because they can remember previous words in a sentence."
+            },
+            {
+              "question": "What is a common use case for RNNs?",
+              "answer": "Language translation or speech recognition."
+            }
+          ]
+        },
+        {
+          "title": "Generative AI & Transformers",
+          "content": "Transformers are the technology behind ChatGPT. They use 'Attention' to focus on the most important parts of a sentence, allowing them to generate incredibly human-like text.",
+          "concepts": [
+            "Self-Attention",
+            "Large Language Models (LLMs)",
+            "Generative Pre-training"
+          ],
+          "example": "ChatGPT writing a poem or summarizing a long article.",
+          "quiz": [
+            {
+              "question": "What is the key mechanism that makes Transformers powerful?",
+              "answer": "Attention (or Self-Attention)"
+            },
+            {
+              "question": "True or False: Transformers can only be used for text.",
+              "answer": "False"
+            }
+          ]
+        }
+      ],
+      "continue_learning": "Natural Language Processing",
+      "progress": "10%"
+    },
+    {
+      "title": "Natural Language Processing (NLP)",
+      "description": "Teach computers to understand, interpret, and generate human language. From sentiment analysis to chatbots.",
+      "level": "Intermediate",
+      "duration": "12 Hours",
+      "modules": [
+        {
+          "title": "Introduction to NLP",
+          "content": "NLP is the bridge between human communication and computer understanding. It involves breaking down sentences into parts that a machine can process.",
+          "concepts": [
+            "Tokenization",
+            "Stop Words",
+            "Stemming and Lemmatization"
+          ],
+          "example": "Google Search suggesting the rest of your query.",
+          "quiz": [
+            {
+              "question": "What is 'Tokenization'?",
+              "answer": "Breaking a sentence into individual words or pieces."
+            },
+            {
+              "question": "What are 'Stop Words'?",
+              "answer": "Common words like 'the' or 'is' that are often removed during processing."
+            }
+          ]
+        },
+        {
+          "title": "Sentiment Analysis",
+          "content": "Sentiment Analysis is like a 'mood ring' for text. It helps computers decide if a piece of writing is positive, negative, or neutral.",
+          "concepts": [
+            "Text Classification",
+            "Polarity",
+            "Subjectivity"
+          ],
+          "example": "A company tracking if Twitter reviews of their new product are happy or angry.",
+          "quiz": [
+            {
+              "question": "What is the main goal of Sentiment Analysis?",
+              "answer": "To determine the emotional tone of a text."
+            },
+            {
+              "question": "In sentiment analysis, what does 'Polarity' represent?",
+              "answer": "How positive or negative the text is."
+            }
+          ]
+        },
+        {
+          "title": "Word Embeddings",
+          "content": "Word Embeddings turn words into numbers. But not just any numbers—words with similar meanings (like 'King' and 'Queen') are placed close together in a mathematical space.",
+          "concepts": [
+            "Vector Space",
+            "Word2Vec",
+            "Contextual Meaning"
+          ],
+          "example": "A recommendation system finding similar books based on their descriptions.",
+          "quiz": [
+            {
+              "question": "Why do we turn words into vectors (numbers)?",
+              "answer": "So computers can perform mathematical operations on them."
+            },
+            {
+              "question": "True or False: In word embeddings, 'Apple' and 'Orange' would be far apart.",
+              "answer": "False"
+            }
+          ]
+        },
+        {
+          "title": "Sequence-to-Sequence Models",
+          "content": "These models take one sequence (like an English sentence) and turn it into another (like a French sentence). They are the foundation of modern translation tools.",
+          "concepts": [
+            "Encoder-Decoder Architecture",
+            "Machine Translation",
+            "Summarization"
+          ],
+          "example": "Google Translate converting a website from Spanish to English.",
+          "quiz": [
+            {
+              "question": "What are the two main parts of a Seq2Seq model?",
+              "answer": "Encoder and Decoder"
+            },
+            {
+              "question": "What is a common application of Seq2Seq models?",
+              "answer": "Language translation"
+            }
+          ]
+        },
+        {
+          "title": "Chatbots and Dialogue Systems",
+          "content": "Modern chatbots use NLP to maintain a conversation. They don't just follow a script; they understand intent and can provide helpful, context-aware answers.",
+          "concepts": [
+            "Intent Recognition",
+            "Entity Extraction",
+            "Dialogue Management"
+          ],
+          "example": "A customer support bot helping you track a package.",
+          "quiz": [
+            {
+              "question": "What is 'Intent Recognition'?",
+              "answer": "Figuring out what the user wants to achieve with their message."
+            },
+            {
+              "question": "What is an 'Entity' in NLP?",
+              "answer": "A specific piece of information like a date, location, or name."
+            }
+          ]
+        }
+      ],
+      "continue_learning": "Computer Vision",
+      "progress": "0%"
+    },
+    {
+      "title": "Computer Vision (CV)",
+      "description": "Give machines the ability to 'see' and understand the visual world. From object detection to image generation.",
+      "level": "Advanced",
+      "duration": "14 Hours",
+      "modules": [
+        {
+          "title": "Digital Image Fundamentals",
+          "content": "To a computer, an image is just a big grid of numbers representing colors. Understanding these pixels is the first step in Computer Vision.",
+          "concepts": [
+            "Pixels and Resolution",
+            "Color Channels (RGB)",
+            "Grayscale Images"
+          ],
+          "example": "A photo editing app adjusting the brightness of your picture.",
+          "quiz": [
+            {
+              "question": "What does RGB stand for?",
+              "answer": "Red, Green, Blue"
+            },
+            {
+              "question": "True or False: A computer sees an image as a grid of numbers.",
+              "answer": "True"
+            }
+          ]
+        },
+        {
+          "title": "Image Classification",
+          "content": "This is the task of assigning a label to an entire image. Is this a picture of a cat? A dog? A car? We use deep learning to identify the main subject.",
+          "concepts": [
+            "Labeling",
+            "Softmax Function",
+            "Training Sets"
+          ],
+          "example": "Google Photos automatically grouping your 'Beach' photos together.",
+          "quiz": [
+            {
+              "question": "What is the goal of Image Classification?",
+              "answer": "To assign a single label to an entire image."
+            },
+            {
+              "question": "Why do we need large training sets for image classification?",
+              "answer": "To show the computer many variations of the same object."
+            }
+          ]
+        },
+        {
+          "title": "Object Detection",
+          "content": "Object Detection goes a step further than classification. It finds *where* objects are in an image and draws boxes around them.",
+          "concepts": [
+            "Bounding Boxes",
+            "YOLO (You Only Look Once)",
+            "Multiple Object Recognition"
+          ],
+          "example": "A security camera detecting a person entering a restricted area.",
+          "quiz": [
+            {
+              "question": "What is a 'Bounding Box'?",
+              "answer": "A rectangle drawn around a detected object."
+            },
+            {
+              "question": "How is Object Detection different from Classification?",
+              "answer": "It identifies the location of objects, not just their presence."
+            }
+          ]
+        },
+        {
+          "title": "Image Segmentation",
+          "content": "Segmentation is like a digital coloring book. It colors every single pixel to show exactly which object it belongs to, providing a much more detailed understanding than bounding boxes.",
+          "concepts": [
+            "Semantic vs Instance Segmentation",
+            "Pixel-level Accuracy",
+            "Masks"
+          ],
+          "example": "Medical AI highlighting a tumor in an MRI scan.",
+          "quiz": [
+            {
+              "question": "What does 'Segmentation' do at the pixel level?",
+              "answer": "It assigns every pixel to a specific object or category."
+            },
+            {
+              "question": "Which is more detailed: Bounding Boxes or Segmentation?",
+              "answer": "Segmentation"
+            }
+          ]
+        },
+        {
+          "title": "Generative Vision: GANs",
+          "content": "Generative Adversarial Networks (GANs) are two AIs that compete. One tries to create fake images, and the other tries to spot the fakes. This competition leads to incredibly realistic AI-generated art.",
+          "concepts": [
+            "Generator vs Discriminator",
+            "Deepfakes",
+            "Style Transfer"
+          ],
+          "example": "AI creating a realistic portrait of a person who doesn't exist.",
+          "quiz": [
+            {
+              "question": "What are the two parts of a GAN?",
+              "answer": "The Generator and the Discriminator"
+            },
+            {
+              "question": "What is the Generator's job in a GAN?",
+              "answer": "To create realistic fake data/images."
+            }
+          ]
+        }
+      ],
+      "continue_learning": "AI Ethics and Safety",
+      "progress": "5%"
+    },
+    {
+      "title": "Data Science Fundamentals",
+      "description": "The foundation of all AI. Learn how to collect, clean, and analyze data to find hidden insights.",
+      "level": "Beginner",
+      "duration": "8 Hours",
+      "modules": [
+        {
+          "title": "What is Data Science?",
+          "content": "Data Science is the art of telling stories with data. It's like being a detective—you look at clues (data) to solve a mystery (business problem).",
+          "concepts": [
+            "The Data Lifecycle",
+            "Insights vs Information",
+            "Hypothesis Testing"
+          ],
+          "example": "A grocery store analyzing sales to decide which items to put on discount.",
+          "quiz": [
+            {
+              "question": "What is the primary goal of Data Science?",
+              "answer": "To extract meaningful insights from data."
+            },
+            {
+              "question": "True or False: Data Science is only about writing code.",
+              "answer": "False"
+            }
+          ]
+        },
+        {
+          "title": "Data Cleaning: The Unsung Hero",
+          "content": "Real-world data is messy. It has missing values, typos, and duplicates. Cleaning data is like washing vegetables before cooking—it's necessary for a good result.",
+          "concepts": [
+            "Handling Missing Values",
+            "Outlier Detection",
+            "Data Normalization"
+          ],
+          "example": "Fixing a spreadsheet where some people wrote 'USA' and others wrote 'United States'.",
+          "quiz": [
+            {
+              "question": "Why is data cleaning important?",
+              "answer": "Because 'garbage in' leads to 'garbage out' in AI models."
+            },
+            {
+              "question": "What is an 'Outlier'?",
+              "answer": "A data point that is significantly different from the others."
+            }
+          ]
+        },
+        {
+          "title": "Exploratory Data Analysis (EDA)",
+          "content": "EDA is about getting to know your data using charts and graphs. It's like looking at a map before you start a road trip.",
+          "concepts": [
+            "Histograms and Scatter Plots",
+            "Correlation",
+            "Mean, Median, and Mode"
+          ],
+          "example": "Plotting a graph to see if there's a link between study hours and exam scores.",
+          "quiz": [
+            {
+              "question": "What is the purpose of EDA?",
+              "answer": "To understand the patterns and characteristics of the data."
+            },
+            {
+              "question": "What does 'Correlation' measure?",
+              "answer": "The strength of the relationship between two variables."
+            }
+          ]
+        },
+        {
+          "title": "Data Visualization",
+          "content": "Data Visualization is about making data easy to understand for everyone. A good chart can explain a complex trend better than a thousand rows of numbers.",
+          "concepts": [
+            "Choosing the Right Chart",
+            "Storytelling with Data",
+            "Dashboarding"
+          ],
+          "example": "A weather app using a line graph to show the temperature forecast.",
+          "quiz": [
+            {
+              "question": "When should you use a pie chart?",
+              "answer": "To show parts of a whole (percentages)."
+            },
+            {
+              "question": "True or False: Simpler visualizations are often more effective.",
+              "answer": "True"
+            }
+          ]
+        },
+        {
+          "title": "Statistics for Data Science",
+          "content": "Statistics is the math behind the curtain. It helps us decide if a result is just a lucky guess or if it's actually meaningful.",
+          "concepts": [
+            "Probability",
+            "P-values",
+            "Sampling"
+          ],
+          "example": "Testing if a new medicine actually works better than the old one.",
+          "quiz": [
+            {
+              "question": "What is 'Probability'?",
+              "answer": "The likelihood of an event occurring."
+            },
+            {
+              "question": "Why do we use 'Sampling'?",
+              "answer": "To study a small group when the whole group is too large to measure."
+            }
+          ]
+        }
+      ],
+      "continue_learning": "Intro to Machine Learning",
+      "progress": "50%"
+    }
+  ]
+}
