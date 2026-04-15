@@ -6,6 +6,8 @@ import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, CheckCircle2, PlayCircle, BookOpen, ArrowLeft, Code2 } from 'lucide-react';
 import { coursesData, CodingTask } from '../data/courses';
 
+import ReactMarkdown from 'react-markdown';
+
 export default function LessonPage() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
@@ -180,10 +182,8 @@ export default function LessonPage() {
           <div className="p-8 rounded-2xl bg-card border border-border">
             <div className="prose prose-invert max-w-none">
               <h2 className="text-xl font-bold mb-6">Overview</h2>
-              <div className="text-text-muted leading-relaxed space-y-6">
-                {lesson.content.split('\n\n').map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
+              <div className="text-text-muted leading-relaxed markdown-body">
+                <ReactMarkdown>{lesson.content}</ReactMarkdown>
               </div>
             </div>
           </div>
