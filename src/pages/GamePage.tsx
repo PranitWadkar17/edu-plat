@@ -20,16 +20,35 @@ const MESSAGES = [
 
 export default function GamePage() {
   const { user } = useAuth();
+  const [gameType, setGameType] = useState<'spam' | 'decision_tree' | 'neural_network' | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [gameState, setGameState] = useState<'start' | 'playing' | 'result'>('start');
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
 
-  const handleGuess = (guess: boolean) => {
+  // Decision Tree Game State
+  const [treeLevel, setTreeLevel] = useState(0);
+  const treeChallenges = [
+    { question: "Is the animal a mammal?", options: ["Yes", "No"], correct: "Yes" },
+    { question: "Does it have fur?", options: ["Yes", "No"], correct: "Yes" },
+    { question: "Is it a Dog?", options: ["Yes", "No"], correct: "Yes" }
+  ];
+
+  // Neural Network Game State
+  const [weight, setWeight] = useState(0.5);
+  const targetWeight = 0.8;
+
+  const handleGuess = (guess: boolean | string) => {
     if (feedback) return;
 
-    const isCorrect = guess === MESSAGES[currentIndex].isSpam;
+    let isCorrect = false;
+    if (gameType === 'spam') {
+      isCorrect = guess === MESSAGES[currentIndex].isSpam;
+    } else if (gameType === 'decision_tree') {
+      isCorrect = guess === treeChallenges[treeLevel].correct;
+    }
+
     setFeedback(isCorrect ? 'correct' : 'wrong');
     
     if (isCorrect) {
@@ -41,39 +60,93 @@ export default function GamePage() {
 
     setTimeout(() => {
       setFeedback(null);
-      if (currentIndex < MESSAGES.length - 1) {
-        setCurrentIndex(c => c + 1);
-      } else {
-        setGameState('result');
-        saveGameStats();
+      if (gameType === 'spam') {
+        if (currentIndex < MESSAGES.length - 1) {
+          setCurrentIndex(c => c + 1);
+        } else {
+          setGameState('result');
+          saveGameStats();
+        }
+      } else if (gameType === 'decision_tree') {
+        if (treeLevel < treeChallenges.length - 1) {
+          setTreeLevel(l => l + 1);
+        } else {
+          setGameState('result');
+          saveGameStats();
+        }
       }
     }, 1000);
   };
 
+  const handleNNSubmit = () => {
+    const accuracy = 100 - Math.abs(weight - targetWeight) * 100;
+    if (accuracy > 90) {
+      setScore(10);
+      setGameState('result');
+      saveGameStats();
+    } else {
+      setFeedback('wrong');
+      setTimeout(() => setFeedback(null), 1000);
+    }
+  };
+
   async function saveGameStats() {
     if (!user) return;
-    // Reward XP based on score
     await supabase.rpc('increment_xp', { user_id: user.id, amount: score * 5 });
   }
 
-  const startGame = () => {
+  const startGame = (type: 'spam' | 'decision_tree' | 'neural_network') => {
+    setGameType(type);
     setCurrentIndex(0);
+    setTreeLevel(0);
     setScore(0);
     setStreak(0);
     setGameState('playing');
     setFeedback(null);
   };
 
+  if (!gameType) {
+    return (
+      <div className="max-w-4xl mx-auto py-12">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-bold mb-4">AI Mini-Games</h1>
+          <p className="text-text-muted">Master concepts through interactive challenges</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            { id: 'spam', name: 'Spam Classifier', desc: 'Classification Sorting Game', icon: ShieldAlert, color: 'text-accent' },
+            { id: 'decision_tree', name: 'Tree Splitter', desc: 'Decision Tree Split Game', icon: Brain, color: 'text-accent-alt' },
+            { id: 'neural_network', name: 'Neuron Tuner', desc: 'Neural Network Simulator', icon: Zap, color: 'text-success' },
+          ].map((game) => (
+            <button
+              key={game.id}
+              onClick={() => startGame(game.id as any)}
+              className="p-8 rounded-2xl bg-card border border-border hover:border-accent/50 transition-all text-center group"
+            >
+              <div className={`w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform`}>
+                <game.icon className={`w-8 h-8 ${game.color}`} />
+              </div>
+              <h3 className="text-lg font-bold mb-2">{game.name}</h3>
+              <p className="text-xs text-text-muted">{game.desc}</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl mx-auto py-12">
       <div className="flex items-center justify-between mb-12">
         <div className="flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-            <Gamepad2 className="w-5 h-5 text-accent" />
-          </div>
+          <button onClick={() => setGameType(null)} className="p-2 rounded-lg hover:bg-white/5 text-text-muted">
+            <RefreshCcw className="w-4 h-4" />
+          </button>
           <div>
-            <h1 className="text-xl font-bold">Spam Classifier</h1>
-            <p className="text-text-muted text-xs">Train your neural network</p>
+            <h1 className="text-xl font-bold">
+              {gameType === 'spam' ? 'Spam Classifier' : gameType === 'decision_tree' ? 'Tree Splitter' : 'Neuron Tuner'}
+            </h1>
+            <p className="text-text-muted text-xs">Level: {gameType === 'spam' ? currentIndex + 1 : treeLevel + 1}</p>
           </div>
         </div>
         <div className="flex items-center gap-6">
@@ -81,110 +154,101 @@ export default function GamePage() {
             <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold mb-1">Score</div>
             <div className="text-xl font-mono font-bold text-accent">{score}</div>
           </div>
-          <div className="text-right">
-            <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold mb-1">Streak</div>
-            <div className="text-xl font-mono font-bold text-accent-alt">{streak}</div>
-          </div>
         </div>
       </div>
 
       <AnimatePresence mode="wait">
-        {gameState === 'start' && (
-          <motion.div
-            key="start"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="p-12 rounded-2xl bg-card border border-border text-center w-full max-w-2xl"
-          >
-            <div className="w-20 h-20 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
-              <Brain className="w-10 h-10 text-accent" />
-            </div>
-            <h1 className="text-3xl font-bold mb-4">Ready to Classify?</h1>
-            <p className="text-text-muted mb-12 max-w-md mx-auto leading-relaxed">
-              Help our AI distinguish between legitimate messages and spam. 
-              Each correct classification earns you 10 XP.
-            </p>
-            <button
-              onClick={startGame}
-              className="px-12 py-4 bg-accent text-white rounded-xl font-bold hover:bg-accent/90 transition-all shadow-lg shadow-accent/20"
-            >
-              Start Training
-            </button>
-          </motion.div>
-        )}
-
         {gameState === 'playing' && (
           <motion.div
             key="playing"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="w-full max-w-2xl"
+            className="w-full max-w-2xl mx-auto"
           >
-            {/* Message Card */}
-            <div className="relative">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                className={`p-12 rounded-2xl bg-card border border-border relative z-10 min-h-[280px] flex items-center justify-center text-center`}
-              >
-                <div className="absolute top-6 left-6 flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center">
-                    <User className="w-3 h-3 text-text-muted" />
+            {gameType === 'spam' && (
+              <div className="relative">
+                <motion.div
+                  key={currentIndex}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="p-12 rounded-2xl bg-card border border-border relative z-10 min-h-[280px] flex items-center justify-center text-center"
+                >
+                  <p className="text-xl font-medium italic text-[#f3f4f6]">"{MESSAGES[currentIndex].text}"</p>
+                </motion.div>
+                <div className="grid grid-cols-2 gap-6 mt-8">
+                  <button onClick={() => handleGuess(false)} className="p-8 rounded-2xl bg-card border border-border hover:border-success/50 transition-all font-bold">Legit</button>
+                  <button onClick={() => handleGuess(true)} className="p-8 rounded-2xl bg-card border border-border hover:border-red-500/50 transition-all font-bold">Spam</button>
+                </div>
+              </div>
+            )}
+
+            {gameType === 'decision_tree' && (
+              <div className="p-12 rounded-2xl bg-card border border-border text-center">
+                <h3 className="text-2xl font-bold mb-8">{treeChallenges[treeLevel].question}</h3>
+                <div className="grid grid-cols-2 gap-6">
+                  {treeChallenges[treeLevel].options.map(opt => (
+                    <button
+                      key={opt}
+                      onClick={() => handleGuess(opt)}
+                      className="p-6 rounded-xl bg-white/5 border border-border hover:border-accent transition-all font-bold"
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {gameType === 'neural_network' && (
+              <div className="p-12 rounded-2xl bg-card border border-border text-center">
+                <h3 className="text-2xl font-bold mb-4">Tune the Neuron</h3>
+                <p className="text-text-muted text-sm mb-12">Adjust the weight to reach 0.8 (90%+ accuracy)</p>
+                <div className="space-y-12">
+                  <div className="relative h-2 bg-white/5 rounded-full">
+                    <div className="absolute top-1/2 -translate-y-1/2 left-[80%] w-4 h-4 rounded-full bg-accent/20 border border-accent border-dashed" />
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value={weight}
+                      onChange={(e) => setWeight(parseFloat(e.target.value))}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    />
+                    <motion.div
+                      className="absolute top-1/2 -translate-y-1/2 h-6 w-6 rounded-full bg-accent shadow-lg shadow-accent/50"
+                      style={{ left: `${weight * 100}%` }}
+                    />
                   </div>
-                  <div className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Incoming...</div>
-                </div>
-                <p className="text-xl font-medium leading-relaxed italic text-[#f3f4f6]">
-                  "{MESSAGES[currentIndex].text}"
-                </p>
-              </motion.div>
-
-              {/* Feedback Overlay */}
-              <AnimatePresence>
-                {feedback && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    className={`absolute inset-0 z-20 flex items-center justify-center rounded-2xl backdrop-blur-sm border-2 ${
-                      feedback === 'correct' ? 'bg-success/10 border-success' : 'bg-red-500/10 border-red-500'
-                    }`}
+                  <div className="text-4xl font-mono font-bold text-accent">{weight.toFixed(2)}</div>
+                  <button
+                    onClick={handleNNSubmit}
+                    className="px-12 py-4 bg-accent text-white rounded-xl font-bold hover:bg-accent/90 transition-all"
                   >
-                    <div className={`p-6 rounded-full ${feedback === 'correct' ? 'bg-success' : 'bg-red-500'} text-white shadow-xl`}>
-                      {feedback === 'correct' ? <Check className="w-12 h-12" /> : <X className="w-12 h-12" />}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+                    Submit Weight
+                  </button>
+                </div>
+              </div>
+            )}
 
-            {/* Controls */}
-            <div className="grid grid-cols-2 gap-6 mt-8">
-              <button
-                onClick={() => handleGuess(false)}
-                disabled={!!feedback}
-                className="group p-8 rounded-2xl bg-card border border-border hover:border-success/50 transition-all text-center disabled:opacity-50"
-              >
-                <div className="w-12 h-12 bg-success/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <ShieldCheck className="w-6 h-6 text-success" />
-                </div>
-                <div className="font-bold text-lg mb-1">Legit</div>
-                <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">Safe Message</div>
-              </button>
-              <button
-                onClick={() => handleGuess(true)}
-                disabled={!!feedback}
-                className="group p-8 rounded-2xl bg-card border border-border hover:border-red-500/50 transition-all text-center disabled:opacity-50"
-              >
-                <div className="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <ShieldAlert className="w-6 h-6 text-red-500" />
-                </div>
-                <div className="font-bold text-lg mb-1">Spam</div>
-                <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">Malicious</div>
-              </button>
-            </div>
+            {/* Feedback Overlay */}
+            <AnimatePresence>
+              {feedback && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  className={`absolute inset-0 z-20 flex items-center justify-center rounded-2xl backdrop-blur-sm border-2 ${
+                    feedback === 'correct' ? 'bg-success/10 border-success' : 'bg-red-500/10 border-red-500'
+                  }`}
+                >
+                  <div className={`p-6 rounded-full ${feedback === 'correct' ? 'bg-success' : 'bg-red-500'} text-white shadow-xl`}>
+                    {feedback === 'correct' ? <Check className="w-12 h-12" /> : <X className="w-12 h-12" />}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         )}
 
@@ -193,38 +257,13 @@ export default function GamePage() {
             key="result"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="p-12 rounded-2xl bg-card border border-border text-center w-full max-w-2xl"
+            className="p-12 rounded-2xl bg-card border border-border text-center w-full max-w-2xl mx-auto"
           >
-            <div className="w-20 h-20 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
-              <Trophy className="w-10 h-10 text-accent" />
-            </div>
-            <h2 className="text-3xl font-bold mb-2">Training Complete!</h2>
-            <p className="text-text-muted mb-12">You've successfully helped improve our spam filters.</p>
-            
-            <div className="grid grid-cols-2 gap-6 mb-12 max-w-sm mx-auto">
-              <div className="p-6 rounded-xl bg-white/5 border border-border">
-                <div className="text-2xl font-mono font-bold text-accent">+{score * 5}</div>
-                <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">XP Earned</div>
-              </div>
-              <div className="p-6 rounded-xl bg-white/5 border border-border">
-                <div className="text-2xl font-mono font-bold text-accent-alt">{streak}</div>
-                <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">Best Streak</div>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={startGame}
-                className="px-8 py-3 bg-accent text-white rounded-lg font-bold hover:bg-accent/90 transition-all"
-              >
-                Play Again
-              </button>
-              <Link
-                to="/dashboard"
-                className="px-8 py-3 bg-white/5 text-white rounded-lg font-bold hover:bg-white/10 border border-border transition-all"
-              >
-                Back to Dashboard
-              </Link>
+            <Trophy className="w-16 h-16 text-accent mx-auto mb-8" />
+            <h2 className="text-3xl font-bold mb-2">Challenge Complete!</h2>
+            <p className="text-text-muted mb-12">Great job! You've mastered this concept.</p>
+            <div className="flex justify-center gap-4">
+              <button onClick={() => setGameType(null)} className="px-8 py-3 bg-accent text-white rounded-lg font-bold">Back to Games</button>
             </div>
           </motion.div>
         )}

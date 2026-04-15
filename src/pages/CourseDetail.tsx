@@ -3,8 +3,8 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase, Course, Lesson } from '../lib/supabase';
 import { useAuth } from '../lib/AuthContext';
 import { motion } from 'motion/react';
-import { Play, CheckCircle2, Lock, ChevronRight, BookOpen, Clock, BarChart } from 'lucide-react';
-import { coursesData } from '../data/courses';
+import { Play, CheckCircle2, Lock, ChevronRight, BookOpen, Clock, BarChart, Youtube, Gamepad2 } from 'lucide-react';
+import { coursesData, YouTubeRecommendation, MiniGame } from '../data/courses';
 
 export default function CourseDetail() {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +15,8 @@ export default function CourseDetail() {
   const [isEnrolled, setIsEnrolled] = useState(false);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [recommendations, setRecommendations] = useState<YouTubeRecommendation[]>([]);
+  const [miniGame, setMiniGame] = useState<MiniGame | null>(null);
 
   useEffect(() => {
     if (id) {
@@ -24,6 +26,15 @@ export default function CourseDetail() {
 
   async function fetchCourseDetails() {
     setLoading(true);
+    
+    const staticCourse = coursesData.find(c => c.id === id);
+    if (staticCourse) {
+      setRecommendations(staticCourse.youtube_recommendations || []);
+      // Find first module with a mini-game
+      const game = staticCourse.modules.find(m => m.mini_game)?.mini_game;
+      setMiniGame(game || null);
+    }
+
     // Fetch course
     const { data: courseDataFromDb } = await supabase.from('courses').select('*').eq('id', id).single();
     
@@ -251,6 +262,50 @@ export default function CourseDetail() {
                 </div>
               </div>
             </div>
+
+            {miniGame && (
+              <div className="p-6 rounded-2xl bg-accent/10 border border-accent/20">
+                <div className="flex items-center gap-2 mb-4">
+                  <Gamepad2 className="w-4 h-4 text-accent" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Interactive Game</span>
+                </div>
+                <h3 className="text-sm font-bold mb-2">{miniGame.title}</h3>
+                <p className="text-[10px] text-text-muted mb-4 leading-relaxed">{miniGame.description}</p>
+                <Link
+                  to="/game"
+                  className="w-full py-2 bg-accent text-white rounded-lg text-[10px] font-bold text-center block hover:bg-accent/90 transition-colors"
+                >
+                  Play Game
+                </Link>
+              </div>
+            )}
+
+            {recommendations.length > 0 && (
+              <div className="p-6 rounded-2xl bg-card border border-border">
+                <div className="flex items-center gap-2 mb-6">
+                  <Youtube className="w-4 h-4 text-red-500" />
+                  <h3 className="text-sm font-bold">Recommended Videos</h3>
+                </div>
+                <div className="space-y-4">
+                  {recommendations.map((video, i) => (
+                    <a
+                      key={i}
+                      href={video.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-start gap-3 group"
+                    >
+                      <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-red-500/10 transition-colors">
+                        <Play className="w-3 h-3 text-text-muted group-hover:text-red-500" />
+                      </div>
+                      <div className="text-[11px] font-medium leading-tight group-hover:text-accent transition-colors">
+                        {video.title}
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

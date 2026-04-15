@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { supabase, Course } from '../lib/supabase';
 import { useAuth } from '../lib/AuthContext';
 import { motion } from 'motion/react';
-import { BookOpen, Trophy, Clock, ChevronRight, Star, BarChart3, PlayCircle } from 'lucide-react';
+import { BookOpen, Trophy, Clock, ChevronRight, Star, BarChart3, PlayCircle, Zap, Brain, Code2 } from 'lucide-react';
 import { coursesData } from '../data/courses';
 
 export default function Dashboard() {
@@ -93,27 +93,27 @@ export default function Dashboard() {
               </div>
               <h2 className="text-2xl font-bold mb-3">Machine Learning Mastery</h2>
               <p className="text-text-muted text-sm max-w-xl mb-6">
-                You were learning about <span className="text-white font-medium">Linear Regression</span>. You're 20% through the course!
+                You were learning about <span className="text-white font-medium">Decision Trees</span>. You're 50% through the course!
               </p>
               <div className="flex items-center gap-4">
                 <Link
-                  to="/lesson/ml-mastery-lesson-2"
+                  to="/lesson/ml-mastery-lesson-1"
                   className="px-6 py-2.5 bg-accent text-white rounded-lg font-bold text-sm hover:bg-accent/90 transition-all flex items-center gap-2"
                 >
                   Resume Lesson <PlayCircle className="w-4 h-4" />
                 </Link>
                 <div className="text-[10px] text-text-muted font-bold uppercase tracking-widest">
-                  Next: Classification Basics
+                  Next: Supervised vs Unsupervised
                 </div>
               </div>
             </div>
             <div className="w-full md:w-64 h-2 bg-white/5 rounded-full overflow-hidden border border-border relative">
               <motion.div
                 initial={{ width: 0 }}
-                animate={{ width: '20%' }}
+                animate={{ width: '50%' }}
                 className="h-full bg-accent"
               />
-              <div className="absolute top-4 right-0 text-[10px] font-bold text-accent">20% COMPLETE</div>
+              <div className="absolute top-4 right-0 text-[10px] font-bold text-accent">50% COMPLETE</div>
             </div>
           </div>
           <div className="absolute -right-20 -top-20 w-64 h-64 bg-accent/5 blur-3xl rounded-full group-hover:bg-accent/10 transition-colors" />
@@ -221,6 +221,45 @@ export default function Dashboard() {
               ))}
             </div>
           </div>
+
+          {/* Badges */}
+          <div className="p-6 rounded-2xl bg-card border border-border">
+            <h3 className="text-sm font-bold mb-6">Your Badges</h3>
+            <div className="grid grid-cols-4 gap-4">
+              {[
+                { name: 'Fast Learner', icon: Zap, color: 'text-yellow-500' },
+                { name: 'Quiz Master', icon: Brain, color: 'text-accent' },
+                { name: 'Early Bird', icon: Clock, color: 'text-success' },
+                { name: 'Top Scorer', icon: Trophy, color: 'text-accent-alt' },
+              ].map((badge, i) => (
+                <div key={i} className="group relative">
+                  <div className="aspect-square rounded-xl bg-white/5 border border-border flex items-center justify-center hover:bg-white/10 transition-all cursor-help">
+                    <badge.icon className={`w-6 h-6 ${badge.color}`} />
+                  </div>
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-bg border border-border rounded text-[8px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+                    {badge.name}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Coding Playground Link */}
+          <Link
+            to="/playground"
+            className="p-6 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-between group hover:bg-accent/20 transition-all"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <Code2 className="w-5 h-5 text-accent" />
+              </div>
+              <div>
+                <div className="text-sm font-bold">Coding Playground</div>
+                <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">Run Python in Browser</div>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-accent" />
+          </Link>
         </div>
       </div>
     </div>

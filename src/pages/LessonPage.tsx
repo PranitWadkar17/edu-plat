@@ -3,8 +3,8 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { supabase, Lesson, Course } from '../lib/supabase';
 import { useAuth } from '../lib/AuthContext';
 import { motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, CheckCircle2, PlayCircle, BookOpen, ArrowLeft } from 'lucide-react';
-import { coursesData } from '../data/courses';
+import { ChevronLeft, ChevronRight, CheckCircle2, PlayCircle, BookOpen, ArrowLeft, Code2 } from 'lucide-react';
+import { coursesData, CodingTask } from '../data/courses';
 
 export default function LessonPage() {
   const { id } = useParams<{ id: string }>();
@@ -16,6 +16,7 @@ export default function LessonPage() {
   const [prevLesson, setPrevLesson] = useState<string | null>(null);
   const [isCompleted, setIsCompleted] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [codingTask, setCodingTask] = useState<CodingTask | null>(null);
 
   useEffect(() => {
     if (id) {
@@ -35,7 +36,6 @@ export default function LessonPage() {
       setLesson(lessonDataFromDb);
     } else {
       // Fallback to static data
-      // ID format is usually "course-id-lesson-index"
       const parts = id?.split('-lesson-');
       if (parts && parts.length === 2) {
         const courseId = parts[0];
@@ -43,6 +43,7 @@ export default function LessonPage() {
         const staticCourse = coursesData.find(c => c.id === courseId);
         if (staticCourse && staticCourse.modules[lessonIndex]) {
           const module = staticCourse.modules[lessonIndex];
+          setCodingTask(module.coding || null);
           currentLesson = {
             id: id!,
             course_id: courseId,
@@ -186,6 +187,27 @@ export default function LessonPage() {
               </div>
             </div>
           </div>
+
+          {codingTask && (
+            <div className="p-8 rounded-2xl bg-[#0f0f0f] border border-accent/30">
+              <div className="flex items-center gap-3 mb-6">
+                <Code2 className="w-5 h-5 text-accent" />
+                <h3 className="text-lg font-bold">Hands-on Coding Task</h3>
+              </div>
+              <p className="text-sm text-text-muted mb-8">{codingTask.question}</p>
+              <div className="rounded-xl bg-black/50 p-6 font-mono text-xs text-accent mb-8 border border-border">
+                {codingTask.starter_code.split('\n').map((line, i) => (
+                  <div key={i}>{line}</div>
+                ))}
+              </div>
+              <Link
+                to="/playground"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-white rounded-lg font-bold text-sm hover:bg-accent/90 transition-all"
+              >
+                Open in Playground <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Sidebar */}

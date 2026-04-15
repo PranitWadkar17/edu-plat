@@ -10,6 +10,7 @@ import LessonPage from './pages/LessonPage';
 import QuizPage from './pages/QuizPage';
 import GamePage from './pages/GamePage';
 import Leaderboard from './pages/Leaderboard';
+import CodingPlayground from './pages/CodingPlayground';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -59,6 +60,11 @@ export default function App() {
             <Route path="/game" element={
               <ProtectedRoute>
                 <GamePage />
+              </ProtectedRoute>
+            } />
+            <Route path="/playground" element={
+              <ProtectedRoute>
+                <CodingPlayground />
               </ProtectedRoute>
             } />
           </Routes>

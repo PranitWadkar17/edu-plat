@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
 import { LogOut, BookOpen, LayoutDashboard, Gamepad2, Trophy, Menu, X, Settings, User as UserIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import ChatBot from './ChatBot';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { user, profile, signOut } = useAuth();
@@ -61,6 +62,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main className="pt-16">
           {children}
         </main>
+        <ChatBot />
       </div>
     );
   }
@@ -202,6 +204,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main className="p-8 flex-1">
           {children}
         </main>
+        <ChatBot />
       </div>
     </div>
   );
